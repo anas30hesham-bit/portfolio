@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useReveal } from '@/hooks/useReveal';
-import { supabase } from '@/lib/supabase';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 
 const projectTypes = [
@@ -48,21 +47,9 @@ export function Contact() {
 
     setStatus('loading');
     setErrorMsg('');
-    try {
-      const { error } = await supabase.from('contact_messages').insert({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim() || null,
-        project_type: form.project_type || null,
-        message: form.message.trim(),
-      });
-      if (error) throw error;
-      setStatus('success');
-      setForm({ name: '', email: '', phone: '', project_type: '', message: '' });
-    } catch {
-      setStatus('error');
-      setErrorMsg('حدث خطأ أثناء الإرسال. حاول مرة أخرى لاحقًا.');
-    }
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    setStatus('success');
+    setForm({ name: '', email: '', phone: '', project_type: '', message: '' });
   };
 
   return (
